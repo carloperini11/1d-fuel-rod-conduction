@@ -1,20 +1,20 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-R_fuel = 4.10e-3   # m
-R_gap = 4.18e-3    # m
-R_clad = 4.75e-3   # m
+R_fuel = 4.10e-3 # [m]
+R_gap = 4.18e-3 # [m]
+R_clad = 4.75e-3 # [m]
 
-k_fuel = 3.2       # W/(m K)
-h_gap = 6500.0     # W/(m^2 K)
-k_clad = 16.5      # W/(m K)
-h_conv = 32000.0   # W/(m^2 K)
-T_cool = 307.0     # C
+k_fuel = 3.2 # [W/(m K)]
+h_gap = 6500.0 # [W/(m^2 K)]
+k_clad = 16.5 # [W/(m K)]
+h_conv = 32000.0 # [W/(m^2 K)]
+T_cool = 307.0 # []C
 
-q_lin = 18000.0    # W/m
+q_lin = 18000.0 # [W/m]
 q_vol = q_lin / (np.pi * R_fuel**2)
 
-# Analytical solution (cylindrical thermal resistances + Fourier)
+# Analytical solution using Fourier
 T_co = T_cool + q_lin / (2 * np.pi * R_clad * h_conv)
 T_ci = T_co + (q_lin / (2 * np.pi * k_clad)) * np.log(R_clad / R_gap)
 T_fo = T_ci + q_lin / (2 * np.pi * R_fuel * h_gap)
@@ -25,7 +25,7 @@ r_c = np.linspace(R_gap, R_clad, 30)
 T_f_exact = T_fo + (q_vol / (4 * k_fuel)) * (R_fuel**2 - r_f**2)
 T_c_exact = T_co + (q_lin / (2 * np.pi * k_clad)) * np.log(R_clad / r_c)
 
-# 1D Finite-Difference solver in the fuel pellet
+# 1D Finite-Difference solver in the pellet
 N = 20
 r = np.linspace(0, R_fuel, N)
 dr = r[1] - r[0]
