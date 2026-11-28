@@ -1,8 +1,6 @@
 # 1D Fuel Pin Heat Conduction
 
-Steady-state radial temperature profile T(r) in a cylindrical fuel pin (UO2 pellet, He gap, Zircaloy cladding) with uniform volumetric heat generation.
-
-Compares the analytical solution from 1D cylindrical thermal resistances with a finite-difference discretization of the cylindrical heat equation.
+Steady-state radial temperature solver T(r) for a three-region cylindrical fuel pin UO_2 pellet, He gap, Zircaloy cladding) under uniform volumetric heat generation. Benchmarks a 1D cylindrical finite-difference discretization against the closed-form thermal-resistance solution.
 
 ![Temperature Profile](profile.png)
 
