@@ -50,6 +50,7 @@ print(f"T_max (r=0): {T_f_exact[0]:.1f} °C")
 print(f"T_fuel_out:  {T_fo:.1f} °C")
 print(f"T_clad_out:  {T_co:.1f} °C")
 
+
 plt.figure(figsize=(7, 4.5))
 plt.plot(r_f * 1e3, T_f_exact, 'r-', label='UO2 pellet (analytical)')
 plt.plot(r * 1e3, T_f_num, 'ko', markersize=4, label='UO2 pellet (1D FDM)')
